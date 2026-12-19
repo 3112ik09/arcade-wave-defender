@@ -2,6 +2,13 @@ export function formatWaveBanner(wave) {
   return wave > 0 && wave % 5 === 0 ? "BOSS WAVE" : `WAVE ${wave}`;
 }
 
+export function formatComboLabel(score) {
+  const s = typeof score === "number" && !Number.isNaN(score) ? score : 0;
+  if (s >= 300) return "LEGEND";
+  if (s >= 100) return "ACE";
+  return "ROOKIE";
+}
+
 export function getThemePalette() {
   return {
     bg: "#120726",
@@ -148,7 +155,7 @@ export function renderCanvas(ctx, state) {
   ctx.fillRect(0, 0, state.width, 42);
   ctx.fillStyle = p.text;
   ctx.font = "bold 16px monospace";
-  ctx.fillText(`${formatWaveBanner(state.wave)}  |  SCORE ${state.score}  |  LIVES ${state.lives}`, 20, 27);
+  ctx.fillText(`${formatWaveBanner(state.wave)}  |  SCORE ${state.score}  |  LIVES ${state.lives}  |  ${formatComboLabel(state.score)}`, 20, 27);
 }
 
 export function renderShieldBarSvg(shield, max = 3) {
@@ -210,7 +217,7 @@ export function renderSvgFrame(state, title = "") {
   const shieldBarSvg = renderShieldBarSvg(shield, 3);
   const heat = state.ship && typeof state.ship.heat === "number" ? state.ship.heat : 0;
   const heatMeterSvg = renderHeatMeterSvg(heat, 100);
-  const hud = `${formatWaveBanner(state.wave)} | SCORE ${state.score} | LIVES ${state.lives} | MODEL ${state.ship.model || "classic"}`;
+  const hud = `${formatWaveBanner(state.wave)} | SCORE ${state.score} | LIVES ${state.lives} | MODEL ${state.ship.model || "classic"} | ${formatComboLabel(state.score)}`;
 
   const dangerTint = state.enemies.some((e) => e.y > 380)
     ? `<rect width="100%" height="100%" fill="rgba(239, 68, 68, 0.18)" pointer-events="none"/>`

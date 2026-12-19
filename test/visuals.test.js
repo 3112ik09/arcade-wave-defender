@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createState } from "../src/sim.js";
-import { getThemePalette, renderSvgFrame, renderShieldBarSvg, renderHeatMeterSvg, formatWaveBanner } from "../src/renderer.js";
+import { getThemePalette, renderSvgFrame, renderShieldBarSvg, renderHeatMeterSvg, formatWaveBanner, formatComboLabel } from "../src/renderer.js";
 
 test("neon wind theme palette is active", () => {
   const p = getThemePalette();
@@ -91,6 +91,22 @@ test("drawEnemySvg renders enemy HP pips above enemy when hp > 1", () => {
   const svgHp3 = renderSvgFrame({ width: 800, height: 600, tick: 0, wave: 1, score: 0, lives: 3, ship: { x: 400, y: 500, model: "starfighter", shield: 3 }, enemies: [enemyHp3], bullets: [] });
   assert.match(svgHp3, /enemy-hp-pips/);
   assert.match(svgHp3, /HP: 3/);
+});
+
+test("formatComboLabel returns correct tier labels ROOKIE, ACE, LEGEND", () => {
+  assert.equal(formatComboLabel(0), "ROOKIE");
+  assert.equal(formatComboLabel(50), "ROOKIE");
+  assert.equal(formatComboLabel(99), "ROOKIE");
+  assert.equal(formatComboLabel(100), "ACE");
+  assert.equal(formatComboLabel(250), "ACE");
+  assert.equal(formatComboLabel(299), "ACE");
+  assert.equal(formatComboLabel(300), "LEGEND");
+  assert.equal(formatComboLabel(500), "LEGEND");
+
+  const state = createState();
+  state.score = 350;
+  const svg = renderSvgFrame(state);
+  assert.match(svg, /LEGEND/);
 });
 
 
