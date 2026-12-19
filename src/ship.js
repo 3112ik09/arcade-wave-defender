@@ -32,3 +32,22 @@ export function createShipBullets(ship) {
   }
   return [{ x: ship.x, y: ship.y - 18, vy: -460 }];
 }
+
+export const MAX_SHIELD = 3;
+
+export function rechargeShield(ship, amount = 1) {
+  const current = Number.isFinite(ship.shield) ? ship.shield : 0;
+  const gain = Number.isFinite(amount) ? amount : 0;
+  return { ...ship, shield: Math.max(0, Math.min(MAX_SHIELD, current + gain)) };
+}
+
+// Shield absorbs the hit first; only when empty does a life (if tracked on the ship) drop.
+export function absorbHit(ship) {
+  if (ship.shield > 0) {
+    return { ...ship, shield: ship.shield - 1 };
+  }
+  if (Number.isFinite(ship.lives)) {
+    return { ...ship, lives: Math.max(0, ship.lives - 1) };
+  }
+  return { ...ship };
+}
