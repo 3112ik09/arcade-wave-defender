@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { spawnWave, isBossWave, getWaveClearBonus, getDifficultyLabel, getEnemySpeed, computeWaveThreat, createBonusUfo } from "../src/waves.js";
+import { spawnWave, spawnZigZagWave, isBossWave, getWaveClearBonus, getDifficultyLabel, getEnemySpeed, computeWaveThreat, createBonusUfo } from "../src/waves.js";
 import { createState, stepGame } from "../src/sim.js";
 
 test("spawnWave includes high-value diver enemies", () => {
@@ -68,5 +68,20 @@ test("createBonusUfo spawns a fast 50-point UFO enemy", () => {
   assert.equal(ufo.hp, 1);
   assert.ok(ufo.vx > 0);
 });
+
+test("spawnZigZagWave spawns enemies with zigzag formation properties", () => {
+  const enemies = spawnZigZagWave(2);
+  assert.ok(enemies.length > 0);
+  for (const e of enemies) {
+    assert.ok(typeof e.x === "number");
+    assert.ok(typeof e.y === "number");
+    assert.ok(typeof e.vx === "number");
+    assert.ok(typeof e.vy === "number");
+    assert.ok(typeof e.amplitude === "number");
+    assert.ok(typeof e.frequency === "number");
+    assert.equal(e.hp, 2);
+  }
+});
+
 
 
