@@ -68,12 +68,28 @@ export function getBulletSpeed(ship) {
   return weapon === "twin" || weapon === "spread" ? FAST_BULLET_SPEED : BASE_BULLET_SPEED;
 }
 
+export const SPREAD_SCORE = 150;
+export const SPREAD_VX = 120;
+
+// Score milestone upgrade: at SPREAD_SCORE the ship switches to the spread weapon.
+export function applyWeaponUpgrade(ship, score) {
+  if (score >= SPREAD_SCORE && ship.weapon !== "spread") return { ...ship, weapon: "spread" };
+  return ship;
+}
+
 export function createShipBullets(ship) {
   const speed = getBulletSpeed(ship);
   if (ship.weapon === "twin") {
     return [
       { x: ship.x - 14, y: ship.y - 18, vy: -speed },
       { x: ship.x + 14, y: ship.y - 18, vy: -speed },
+    ];
+  }
+  if (ship.weapon === "spread") {
+    return [
+      { x: ship.x - 10, y: ship.y - 18, vy: -speed, vx: -SPREAD_VX },
+      { x: ship.x, y: ship.y - 18, vy: -speed, vx: 0 },
+      { x: ship.x + 10, y: ship.y - 18, vy: -speed, vx: SPREAD_VX },
     ];
   }
   return [{ x: ship.x, y: ship.y - 18, vy: -speed }];
