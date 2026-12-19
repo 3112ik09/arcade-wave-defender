@@ -218,6 +218,22 @@ export function renderHeatMeterSvg(heat = 0, max = 100) {
   </g>`;
 }
 
+export function renderGameOverOverlay(state) {
+  if (!state || state.lives > 0) return "";
+  const width = state.width || 800;
+  const height = state.height || 600;
+  const cx = width / 2;
+  const cy = height / 2;
+
+  return `<g class="game-over-overlay" aria-label="Game Over">
+    <rect width="100%" height="100%" fill="rgba(18, 7, 38, 0.85)"/>
+    <rect x="${cx - 200}" y="${cy - 90}" width="400" height="180" rx="12" fill="#1e103d" stroke="#f43f5e" stroke-width="2.5"/>
+    <text x="${cx}" y="${cy - 30}" fill="#f43f5e" font-family="monospace" font-weight="bold" font-size="28" text-anchor="middle">GAME OVER</text>
+    <text x="${cx}" y="${cy + 10}" fill="#f8fafc" font-family="monospace" font-size="16" text-anchor="middle">FINAL SCORE: ${state.score ?? 0} | WAVE ${state.wave ?? 1}</text>
+    <text x="${cx}" y="${cy + 50}" fill="#94a3b8" font-family="monospace" font-size="13" text-anchor="middle">PRESS R TO RESTART</text>
+  </g>`;
+}
+
 export function renderSvgFrame(state, title = "") {
   const p = getThemePalette();
   const t = state.tick || 0;
@@ -241,6 +257,7 @@ export function renderSvgFrame(state, title = "") {
   const heat = state.ship && typeof state.ship.heat === "number" ? state.ship.heat : 0;
   const heatMeterSvg = renderHeatMeterSvg(heat, 100);
   const bossHealthBarSvg = renderBossHealthBarSvg(state.enemies);
+  const gameOverOverlay = renderGameOverOverlay(state);
   const hud = `${formatWaveBanner(state.wave)} | SCORE ${state.score} | LIVES ${state.lives} | MODEL ${state.ship.model || "classic"} | ${formatComboLabel(state.score)}`;
 
   const dangerTint = state.enemies.some((e) => e.y > 380)
@@ -261,5 +278,6 @@ export function renderSvgFrame(state, title = "") {
   ${enemiesSvg}
   ${bulletsSvg}
   ${shipSvg}
+  ${gameOverOverlay}
 </svg>`;
 }
