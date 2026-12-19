@@ -69,4 +69,18 @@ test("renderSvgFrame adds danger alert red tint overlay when any enemy has y > 3
   assert.match(svgDanger, /rgba\(239, 68, 68/);
 });
 
+test("drawShipSvg renders pulsing thruster flame glow on starfighter model with tick", () => {
+  const state = createState();
+  state.ship.model = "starfighter";
+  state.tick = 0;
+  const svg0 = renderSvgFrame(state);
+  assert.match(svg0, /ellipse/);
+
+  state.tick = 5;
+  const svg5 = renderSvgFrame(state);
+  assert.match(svg5, /ellipse/);
+  assert.notEqual(svg0, svg5);
+});
+
+
 
