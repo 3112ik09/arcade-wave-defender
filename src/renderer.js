@@ -65,7 +65,7 @@ export function drawShipCanvas(ctx, ship, p) {
   }
 }
 
-export function drawShipSvg(ship, p) {
+export function drawShipSvg(ship, p, tick = 0) {
   const shieldSvg =
     ship.shield > 0
       ? `<circle cx="${ship.x.toFixed(1)}" cy="${ship.y.toFixed(1)}" r="32" fill="none" stroke="${p.accent}" stroke-width="3" stroke-dasharray="6 4"/>`
@@ -73,9 +73,12 @@ export function drawShipSvg(ship, p) {
   if (ship.model === "starfighter") {
     const x = ship.x;
     const y = ship.y;
+    const pulse = Math.sin(tick * 0.3) * 3 + 7;
+    const glowOpacity = (0.6 + Math.sin(tick * 0.3) * 0.4).toFixed(2);
     return `${shieldSvg}
     <polygon points="${x},${y - 22} ${x - 10},${y - 4} ${x - 28},${y + 14} ${x - 10},${y + 10} ${x},${y + 18} ${x + 10},${y + 10} ${x + 28},${y + 14} ${x + 10},${y - 4}" fill="${p.ship}" stroke="#ffffff" stroke-width="1.2"/>
     <rect x="${(x - 3).toFixed(1)}" y="${(y - 10).toFixed(1)}" width="6" height="10" rx="2" fill="#ffffff"/>
+    <ellipse cx="${x}" cy="${y + 22}" rx="6" ry="${pulse.toFixed(1)}" fill="#f97316" opacity="${glowOpacity}"/>
     <rect x="${(x - 12).toFixed(1)}" y="${(y + 14).toFixed(1)}" width="5" height="9" rx="2" fill="#f97316"/>
     <rect x="${(x + 7).toFixed(1)}" y="${(y + 14).toFixed(1)}" width="5" height="9" rx="2" fill="#f97316"/>`;
   }
@@ -198,7 +201,7 @@ export function renderSvgFrame(state, title = "") {
   const bulletsSvg = state.bullets
     .map((b) => `<rect x="${(b.x - 2.5).toFixed(1)}" y="${(b.y - 8).toFixed(1)}" width="5" height="15" rx="2.5" fill="${p.bullet}"/>`)
     .join("");
-  const shipSvg = drawShipSvg(state.ship, p);
+  const shipSvg = drawShipSvg(state.ship, p, t);
   const shield = state.ship && typeof state.ship.shield === "number" ? state.ship.shield : 3;
   const shieldBarSvg = renderShieldBarSvg(shield, 3);
   const heat = state.ship && typeof state.ship.heat === "number" ? state.ship.heat : 0;
