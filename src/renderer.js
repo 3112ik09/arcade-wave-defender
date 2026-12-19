@@ -1,20 +1,33 @@
 export function getThemePalette() {
   return {
-    bg: "#0b1020",
-    ship: "#38bdf8",
-    bullet: "#fde047",
-    enemy: "#f43f5e",
-    text: "#e2e8f0",
-    accent: "#22d3ee",
-    label: "CLASSIC v0.1",
-    windEnabled: false,
+    bg: "#120726",
+    ship: "#00f5d4",
+    bullet: "#fee440",
+    enemy: "#ff006e",
+    text: "#f8fafc",
+    accent: "#9b5de5",
+    wind: "#38bdf8",
+    label: "NEON WIND + STARFIELD",
+    windEnabled: true,
   };
 }
+
+const STARS = Array.from({ length: 28 }, (_, i) => ({
+  x: (i * 97 + 41) % 780 + 10,
+  y: (i * 53 + 29) % 520 + 40,
+  r: (i % 3) + 1,
+  speed: 1 + (i % 3),
+}));
+
+const WIND_STREAKS = Array.from({ length: 10 }, (_, i) => ({
+  y: 75 + i * 50,
+  len: 70 + (i % 4) * 35,
+  offset: i * 110,
+}));
 
 export function drawShipCanvas(ctx, ship, p) {
   ctx.fillStyle = p.ship;
   if (ship.model === "starfighter") {
-    // Swept-wing twin-thruster starfighter model
     ctx.beginPath();
     ctx.moveTo(ship.x, ship.y - 22);
     ctx.lineTo(ship.x - 10, ship.y - 4);
@@ -41,7 +54,7 @@ export function drawShipCanvas(ctx, ship, p) {
   }
   if (ship.shield > 0) {
     ctx.strokeStyle = p.accent;
-    ctx.lineWidth = 2.5;
+    ctx.lineWidth = 3;
     ctx.beginPath();
     ctx.arc(ship.x, ship.y, 32, 0, Math.PI * 2);
     ctx.stroke();
@@ -51,7 +64,7 @@ export function drawShipCanvas(ctx, ship, p) {
 export function drawShipSvg(ship, p) {
   const shieldSvg =
     ship.shield > 0
-      ? `<circle cx="${ship.x.toFixed(1)}" cy="${ship.y.toFixed(1)}" r="32" fill="none" stroke="${p.accent}" stroke-width="2.5" stroke-dasharray="6 4"/>`
+      ? `<circle cx="${ship.x.toFixed(1)}" cy="${ship.y.toFixed(1)}" r="32" fill="none" stroke="${p.accent}" stroke-width="3" stroke-dasharray="6 4"/>`
       : "";
   if (ship.model === "starfighter") {
     const x = ship.x;
@@ -62,7 +75,7 @@ export function drawShipSvg(ship, p) {
     <rect x="${(x - 12).toFixed(1)}" y="${(y + 14).toFixed(1)}" width="5" height="9" rx="2" fill="#f97316"/>
     <rect x="${(x + 7).toFixed(1)}" y="${(y + 14).toFixed(1)}" width="5" height="9" rx="2" fill="#f97316"/>`;
   }
-  return `${shieldSvg}<polygon points="${ship.x.toFixed(1)},${(ship.y - 16).toFixed(1)} ${(ship.x - 18).toFixed(1)},${(ship.y + 14).toFixed(1)} ${(ship.x + 18).toFixed(1)},${(ship.y + 14).toFixed(1)}" fill="${p.ship}"/>`;
+  return `${shieldSvg}<polygon points="${ship.x.toFixed(1)},${(ship.y - 18).toFixed(1)} ${(ship.x - 20).toFixed(1)},${(ship.y + 14).toFixed(1)} ${(ship.x + 20).toFixed(1)},${(ship.y + 14).toFixed(1)}" fill="${p.ship}"/>`;
 }
 
 export function drawEnemySvg(e, p) {
@@ -71,19 +84,38 @@ export function drawEnemySvg(e, p) {
     const y = e.y;
     return `<polygon points="${x},${y + 14} ${x - 20},${y - 6} ${x - 8},${y - 14} ${x},${y - 6} ${x + 8},${y - 14} ${x + 20},${y - 6}" fill="#fb923c" stroke="#fef08a" stroke-width="1.5"/>`;
   }
-  return `<rect x="${(e.x - 16).toFixed(1)}" y="${(e.y - 12).toFixed(1)}" width="32" height="22" rx="4" fill="${p.enemy}"/>`;
+  return `<rect x="${(e.x - 16).toFixed(1)}" y="${(e.y - 12).toFixed(1)}" width="32" height="22" rx="6" fill="${p.enemy}" stroke="#ffffff" stroke-opacity="0.35"/>`;
 }
 
 export function renderCanvas(ctx, state) {
   const p = getThemePalette();
+  const t = state.tick || 0;
   ctx.fillStyle = p.bg;
   ctx.fillRect(0, 0, state.width, state.height);
+
+  // Animated drifting starfield
+  ctx.fillStyle = "#ffffff88";
+  for (const s of STARS) {
+    const sx = (s.x + t * s.speed * 1.4) % state.width;
+    ctx.fillRect(sx, s.y, s.r, s.r);
+  }
+
+  // Animated cosmic wind streaks blowing across the background
+  ctx.strokeStyle = "rgba(56, 189, 248, 0.35)";
+  ctx.lineWidth = 2;
+  for (const w of WIND_STREAKS) {
+    const x0 = ((w.offset + t * 5) % (state.width + 160)) - 120;
+    ctx.beginPath();
+    ctx.moveTo(x0, w.y);
+    ctx.quadraticCurveTo(x0 + w.len / 2, w.y - 10, x0 + w.len, w.y + 6);
+    ctx.stroke();
+  }
 
   drawShipCanvas(ctx, state.ship, p);
 
   ctx.fillStyle = p.bullet;
   for (const b of state.bullets) {
-    ctx.fillRect(b.x - 2, b.y - 8, 4, 14);
+    ctx.fillRect(b.x - 2.5, b.y - 8, 5, 15);
   }
 
   for (const e of state.enemies) {
@@ -101,24 +133,40 @@ export function renderCanvas(ctx, state) {
     }
   }
 
+  ctx.fillStyle = "rgba(30, 16, 61, 0.88)";
+  ctx.fillRect(0, 0, state.width, 42);
   ctx.fillStyle = p.text;
-  ctx.font = "16px monospace";
-  ctx.fillText(`WAVE ${state.wave}  |  SCORE ${state.score}  |  LIVES ${state.lives}`, 20, 28);
+  ctx.font = "bold 16px monospace";
+  ctx.fillText(`WAVE ${state.wave}  |  SCORE ${state.score}  |  LIVES ${state.lives}`, 20, 27);
 }
 
 export function renderSvgFrame(state, title = "") {
   const p = getThemePalette();
+  const t = state.tick || 0;
+  const starsSvg = STARS.map((s) => {
+    const sx = ((s.x + t * s.speed * 1.4) % state.width).toFixed(1);
+    return `<circle cx="${sx}" cy="${s.y}" r="${s.r}" fill="#ffffff" opacity="0.55"/>`;
+  }).join("");
+  const windSvg = WIND_STREAKS.map((w) => {
+    const x0 = (((w.offset + t * 5) % (state.width + 160)) - 120).toFixed(1);
+    const xm = (Number(x0) + w.len / 2).toFixed(1);
+    const x1 = (Number(x0) + w.len).toFixed(1);
+    return `<path d="M ${x0} ${w.y} Q ${xm} ${w.y - 10} ${x1} ${w.y + 6}" fill="none" stroke="${p.wind}" stroke-width="2" opacity="0.45"/>`;
+  }).join("");
   const enemiesSvg = state.enemies.map((e) => drawEnemySvg(e, p)).join("");
   const bulletsSvg = state.bullets
-    .map((b) => `<rect x="${(b.x - 2).toFixed(1)}" y="${(b.y - 8).toFixed(1)}" width="4" height="14" rx="2" fill="${p.bullet}"/>`)
+    .map((b) => `<rect x="${(b.x - 2.5).toFixed(1)}" y="${(b.y - 8).toFixed(1)}" width="5" height="15" rx="2.5" fill="${p.bullet}"/>`)
     .join("");
   const shipSvg = drawShipSvg(state.ship, p);
   const hud = `WAVE ${state.wave} | SCORE ${state.score} | LIVES ${state.lives} | MODEL ${state.ship.model || "classic"}`;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${state.width} ${state.height}" width="${state.width}" height="${state.height}">
   <rect width="100%" height="100%" fill="${p.bg}"/>
-  <text x="20" y="28" fill="${p.text}" font-family="monospace" font-size="16">${hud}</text>
-  <text x="780" y="28" text-anchor="end" fill="${p.accent}" font-family="monospace" font-size="14">${title || p.label}</text>
+  ${starsSvg}
+  ${windSvg}
+  <rect x="0" y="0" width="${state.width}" height="42" fill="#1e103d" opacity="0.88"/>
+  <text x="20" y="27" fill="${p.text}" font-family="monospace" font-weight="bold" font-size="16">${hud}</text>
+  <text x="780" y="27" text-anchor="end" fill="${p.ship}" font-family="monospace" font-weight="bold" font-size="14">${title || p.label}</text>
   ${enemiesSvg}
   ${bulletsSvg}
   ${shipSvg}
