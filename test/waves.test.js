@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { spawnWave, isBossWave, getWaveClearBonus, getDifficultyLabel, getEnemySpeed } from "../src/waves.js";
+import { spawnWave, isBossWave, getWaveClearBonus, getDifficultyLabel, getEnemySpeed, computeWaveThreat } from "../src/waves.js";
 import { createState, stepGame } from "../src/sim.js";
 
 test("spawnWave includes high-value diver enemies", () => {
@@ -48,4 +48,17 @@ test("getEnemySpeed caps speed at max 220", () => {
   assert.equal(getEnemySpeed(10), Math.min(220, 45 + 10 * 8));
   assert.equal(getEnemySpeed(50), 220);
 });
+
+test("computeWaveThreat sums hp * points across remaining enemies", () => {
+  assert.equal(computeWaveThreat([]), 0);
+  assert.equal(computeWaveThreat(null), 0);
+  const enemies = [
+    { hp: 2, points: 10 },
+    { hp: 1, points: 25 },
+    { hp: 3, points: 10 }
+  ];
+  // 2*10 + 1*25 + 3*10 = 20 + 25 + 30 = 75
+  assert.equal(computeWaveThreat(enemies), 75);
+});
+
 

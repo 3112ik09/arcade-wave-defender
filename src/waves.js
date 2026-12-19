@@ -21,6 +21,17 @@ export function getEnemySpeed(wave) {
   return Math.min(220, base);
 }
 
+export function computeWaveThreat(enemies) {
+  if (!enemies || !Array.isArray(enemies)) {
+    return 0;
+  }
+  return enemies.reduce((sum, enemy) => {
+    const hp = enemy.hp ?? 0;
+    const points = enemy.points ?? 0;
+    return sum + hp * points;
+  }, 0);
+}
+
 export function spawnWave(wave = 1) {
   const enemies = [];
   const cols = 6;
