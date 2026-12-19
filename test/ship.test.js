@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createShip, createShipBullets, dashShip, rechargeShield, absorbHit, coolShip, heatShip, upgradeThrusters, getBulletSpeed } from "../src/ship.js";
+import { createShip, createShipBullets, dashShip, rechargeShield, absorbHit, coolShip, heatShip, upgradeThrusters, getBulletSpeed, tickInvulnerability } from "../src/ship.js";
 import { createState, stepGame } from "../src/sim.js";
 
 test("twin-laser fires two parallel bullets", () => {
@@ -111,6 +111,17 @@ test("firing adds 12 heat and heat cools 18/sec within 0..100", () => {
   assert.ok(Math.abs(cooled.ship.heat - (12 - 18 / 60)) < 1e-9);
   assert.equal(coolShip({ ...s.ship, heat: 5 }, 1).heat, 0);
   assert.equal(heatShip({ ...s.ship, heat: 95 }).heat, 100);
+});
+
+test("tickInvulnerability counts down and clamps at 0", () => {
+  const ship = { ...createShip(), invulnerable: 1 };
+  assert.ok(Math.abs(tickInvulnerability(ship, 0.25).invulnerable - 0.75) < 1e-9);
+  assert.equal(tickInvulnerability(ship, 5).invulnerable, 0);
+  assert.equal(tickInvulnerability({ ...ship, invulnerable: -3 }, 0.1).invulnerable, 0);
+  assert.equal(tickInvulnerability(createShip(), 1).invulnerable, 0);
+  assert.equal(tickInvulnerability(ship, -1).invulnerable, 1);
+  assert.equal(tickInvulnerability(ship, NaN).invulnerable, 1);
+  assert.equal(ship.invulnerable, 1);
 });
 
 test("overheating pauses firing until heat cools down", () => {

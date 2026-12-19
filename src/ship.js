@@ -29,6 +29,13 @@ export function coolShip(ship, dt) {
   return { ...ship, heat, overheated };
 }
 
+// Counts an invulnerability timer (seconds) down by dt; never returns below 0.
+export function tickInvulnerability(ship, dt) {
+  const current = Number.isFinite(ship.invulnerable) ? Math.max(0, ship.invulnerable) : 0;
+  const step = Number.isFinite(dt) ? Math.max(0, dt) : 0;
+  return { ...ship, invulnerable: Math.max(0, current - step) };
+}
+
 export function canFire(ship) {
   return !ship.overheated;
 }
