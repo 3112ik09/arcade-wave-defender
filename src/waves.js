@@ -1,3 +1,11 @@
+export function isBossWave(wave) {
+  return wave > 0 && wave % 5 === 0;
+}
+
+export function getWaveClearBonus(wave) {
+  return wave * 50;
+}
+
 export function spawnWave(wave = 1) {
   const enemies = [];
   const cols = 6;

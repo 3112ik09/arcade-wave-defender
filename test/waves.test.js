@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { spawnWave } from "../src/waves.js";
+import { spawnWave, isBossWave, getWaveClearBonus } from "../src/waves.js";
 import { createState, stepGame } from "../src/sim.js";
 
 test("spawnWave includes high-value diver enemies", () => {
@@ -16,4 +16,19 @@ test("defeating a diver enemy awards +10 bonus score", () => {
   s.enemies = [{ x: s.ship.x, y: s.ship.y - 24, vx: 0, hp: 1, type: "diver", points: 25 }];
   const next = stepGame(s, { fire: true }, 1 / 60);
   assert.equal(next.score, 35);
+});
+
+test("isBossWave identifies every 5th wave correctly", () => {
+  assert.equal(isBossWave(1), false);
+  assert.equal(isBossWave(4), false);
+  assert.equal(isBossWave(5), true);
+  assert.equal(isBossWave(10), true);
+  assert.equal(isBossWave(0), false);
+  assert.equal(isBossWave(-5), false);
+});
+
+test("getWaveClearBonus calculates bonus based on wave number", () => {
+  assert.equal(getWaveClearBonus(1), 50);
+  assert.equal(getWaveClearBonus(3), 150);
+  assert.equal(getWaveClearBonus(5), 250);
 });
