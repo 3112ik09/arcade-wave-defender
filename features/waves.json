@@ -4,6 +4,10 @@
     {
       "id": "dive-bomber-wave",
       "check": "test:spawnWave includes high-value diver enemies"
+    },
+    {
+      "id": "diver-bonus",
+      "check": "test:defeating a diver enemy awards +10 bonus score"
     }
   ]
 }
