@@ -1,0 +1,13 @@
+{
+  "agent": "ship",
+  "features": [
+    {
+      "id": "twin-laser",
+      "check": "test:twin-laser fires two parallel bullets"
+    },
+    {
+      "id": "ship-shield",
+      "check": "test:ship starts with active shield"
+    }
+  ]
+}
