@@ -140,6 +140,26 @@ export function renderCanvas(ctx, state) {
   ctx.fillText(`WAVE ${state.wave}  |  SCORE ${state.score}  |  LIVES ${state.lives}`, 20, 27);
 }
 
+export function renderShieldBarSvg(shield, max = 3) {
+  const current = Math.max(0, Math.min(shield, max));
+  const boxWidth = 14;
+  const boxHeight = 10;
+  const gap = 4;
+  const totalWidth = max * boxWidth + (max - 1) * gap;
+  const startX = 420;
+  const startY = 16;
+
+  let rects = "";
+  for (let i = 0; i < max; i++) {
+    const x = startX + i * (boxWidth + gap);
+    const filled = i < current;
+    const fill = filled ? "#00f5d4" : "rgba(255,255,255,0.15)";
+    const stroke = filled ? "#ffffff" : "rgba(255,255,255,0.3)";
+    rects += `<rect x="${x}" y="${startY}" width="${boxWidth}" height="${boxHeight}" rx="2" fill="${fill}" stroke="${stroke}" stroke-width="1"/>`;
+  }
+  return `<g class="shield-bar" aria-label="Shields">${rects}</g>`;
+}
+
 export function renderSvgFrame(state, title = "") {
   const p = getThemePalette();
   const t = state.tick || 0;
@@ -158,6 +178,8 @@ export function renderSvgFrame(state, title = "") {
     .map((b) => `<rect x="${(b.x - 2.5).toFixed(1)}" y="${(b.y - 8).toFixed(1)}" width="5" height="15" rx="2.5" fill="${p.bullet}"/>`)
     .join("");
   const shipSvg = drawShipSvg(state.ship, p);
+  const shield = state.ship && typeof state.ship.shield === "number" ? state.ship.shield : 3;
+  const shieldBarSvg = renderShieldBarSvg(shield, 3);
   const hud = `WAVE ${state.wave} | SCORE ${state.score} | LIVES ${state.lives} | MODEL ${state.ship.model || "classic"}`;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${state.width} ${state.height}" width="${state.width}" height="${state.height}">
@@ -166,6 +188,7 @@ export function renderSvgFrame(state, title = "") {
   ${windSvg}
   <rect x="0" y="0" width="${state.width}" height="42" fill="#1e103d" opacity="0.88"/>
   <text x="20" y="27" fill="${p.text}" font-family="monospace" font-weight="bold" font-size="16">${hud}</text>
+  ${shieldBarSvg}
   <text x="780" y="27" text-anchor="end" fill="${p.ship}" font-family="monospace" font-weight="bold" font-size="14">${title || p.label}</text>
   ${enemiesSvg}
   ${bulletsSvg}
