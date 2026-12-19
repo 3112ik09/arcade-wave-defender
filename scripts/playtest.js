@@ -8,9 +8,11 @@ const recordIdx = args.indexOf("--record");
 const recordDir = recordIdx !== -1 ? args[recordIdx + 1] || "media/latest" : "";
 const labelIdx = args.indexOf("--label");
 const label = labelIdx !== -1 ? args[labelIdx + 1] || "" : "";
+const vfIdx = args.indexOf("--video-frames");
+const videoFrames = vfIdx !== -1 ? Math.max(0, Number(args[vfIdx + 1]) || 0) : 0;
 
 let state = createState();
-const totalTicks = 240;
+const totalTicks = videoFrames > 0 ? videoFrames * 2 : 240;
 const captureTicks = new Set([0, 60, 120, 180, 239]);
 const frames = [];
 
@@ -30,7 +32,11 @@ for (let t = 0; t < totalTicks; t++) {
     console.error(`PLAYTEST FAIL: ship out of bounds (${state.ship.x}) at tick ${t}`);
     process.exit(1);
   }
-  if (captureTicks.has(t)) {
+  if (videoFrames > 0) {
+    if (t % 2 === 0 && frames.length < videoFrames) {
+      frames.push({ tick: t, svg: renderSvgFrame(state, label) });
+    }
+  } else if (captureTicks.has(t)) {
     frames.push({ tick: t, svg: renderSvgFrame(state, label) });
   }
 }
@@ -43,7 +49,8 @@ if (typeof state.score !== "number" || state.score <= 0) {
 if (recordDir) {
   fs.mkdirSync(recordDir, { recursive: true });
   frames.forEach((f, idx) => {
-    fs.writeFileSync(path.join(recordDir, `frame-0${idx}.svg`), f.svg, "utf8");
+    const pad = videoFrames > 0 ? String(idx).padStart(4, "0") : String(idx).padStart(2, "0");
+    fs.writeFileSync(path.join(recordDir, `frame-${pad}.svg`), f.svg, "utf8");
   });
   fs.writeFileSync(
     path.join(recordDir, "summary.json"),
