@@ -82,5 +82,16 @@ test("drawShipSvg renders pulsing thruster flame glow on starfighter model with 
   assert.notEqual(svg0, svg5);
 });
 
+test("drawEnemySvg renders enemy HP pips above enemy when hp > 1", () => {
+  const enemyHp1 = { x: 100, y: 100, type: "drone", hp: 1 };
+  const svgHp1 = renderSvgFrame({ width: 800, height: 600, tick: 0, wave: 1, score: 0, lives: 3, ship: { x: 400, y: 500, model: "starfighter", shield: 3 }, enemies: [enemyHp1], bullets: [] });
+  assert.equal(svgHp1.includes("enemy-hp-pips"), false);
+
+  const enemyHp3 = { x: 100, y: 100, type: "drone", hp: 3 };
+  const svgHp3 = renderSvgFrame({ width: 800, height: 600, tick: 0, wave: 1, score: 0, lives: 3, ship: { x: 400, y: 500, model: "starfighter", shield: 3 }, enemies: [enemyHp3], bullets: [] });
+  assert.match(svgHp3, /enemy-hp-pips/);
+  assert.match(svgHp3, /HP: 3/);
+});
+
 
 

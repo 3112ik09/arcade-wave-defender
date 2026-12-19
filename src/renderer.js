@@ -86,12 +86,16 @@ export function drawShipSvg(ship, p, tick = 0) {
 }
 
 export function drawEnemySvg(e, p) {
+  const hp = e.hp ?? 1;
+  const hpPips = hp > 1
+    ? `<g class="enemy-hp-pips"><text x="${e.x.toFixed(1)}" y="${(e.y - 18).toFixed(1)}" fill="#ffffff" font-family="monospace" font-size="11" text-anchor="middle">HP: ${hp}</text></g>`
+    : "";
   if (e.type === "diver") {
     const x = e.x;
     const y = e.y;
-    return `<polygon points="${x},${y + 14} ${x - 20},${y - 6} ${x - 8},${y - 14} ${x},${y - 6} ${x + 8},${y - 14} ${x + 20},${y - 6}" fill="#fb923c" stroke="#fef08a" stroke-width="1.5"/>`;
+    return `${hpPips}<polygon points="${x},${y + 14} ${x - 20},${y - 6} ${x - 8},${y - 14} ${x},${y - 6} ${x + 8},${y - 14} ${x + 20},${y - 6}" fill="#fb923c" stroke="#fef08a" stroke-width="1.5"/>`;
   }
-  return `<rect x="${(e.x - 16).toFixed(1)}" y="${(e.y - 12).toFixed(1)}" width="32" height="22" rx="6" fill="${p.enemy}" stroke="#ffffff" stroke-opacity="0.35"/>`;
+  return `${hpPips}<rect x="${(e.x - 16).toFixed(1)}" y="${(e.y - 12).toFixed(1)}" width="32" height="22" rx="6" fill="${p.enemy}" stroke="#ffffff" stroke-opacity="0.35"/>`;
 }
 
 export function renderCanvas(ctx, state) {
