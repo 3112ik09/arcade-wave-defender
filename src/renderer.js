@@ -164,6 +164,23 @@ export function renderShieldBarSvg(shield, max = 3) {
   return `<g class="shield-bar" aria-label="Shields">${rects}</g>`;
 }
 
+export function renderHeatMeterSvg(heat = 0, max = 100) {
+  const current = Math.max(0, Math.min(heat, max));
+  const barWidth = 80;
+  const barHeight = 10;
+  const startX = 570;
+  const startY = 16;
+
+  const fillWidth = (current / max) * barWidth;
+  const heatColor = current > 80 ? "#ef4444" : current > 50 ? "#f97316" : "#3b82f6";
+
+  return `<g class="heat-meter" aria-label="Weapon Heat">
+    <text x="${startX - 35}" y="${startY + 9}" fill="#94a3b8" font-family="monospace" font-size="12">HEAT</text>
+    <rect x="${startX}" y="${startY}" width="${barWidth}" height="${barHeight}" rx="3" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+    <rect x="${startX}" y="${startY}" width="${fillWidth.toFixed(1)}" height="${barHeight}" rx="3" fill="${heatColor}"/>
+  </g>`;
+}
+
 export function renderSvgFrame(state, title = "") {
   const p = getThemePalette();
   const t = state.tick || 0;
@@ -184,6 +201,8 @@ export function renderSvgFrame(state, title = "") {
   const shipSvg = drawShipSvg(state.ship, p);
   const shield = state.ship && typeof state.ship.shield === "number" ? state.ship.shield : 3;
   const shieldBarSvg = renderShieldBarSvg(shield, 3);
+  const heat = state.ship && typeof state.ship.heat === "number" ? state.ship.heat : 0;
+  const heatMeterSvg = renderHeatMeterSvg(heat, 100);
   const hud = `${formatWaveBanner(state.wave)} | SCORE ${state.score} | LIVES ${state.lives} | MODEL ${state.ship.model || "classic"}`;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${state.width} ${state.height}" width="${state.width}" height="${state.height}">
@@ -193,6 +212,7 @@ export function renderSvgFrame(state, title = "") {
   <rect x="0" y="0" width="${state.width}" height="42" fill="#1e103d" opacity="0.88"/>
   <text x="20" y="27" fill="${p.text}" font-family="monospace" font-weight="bold" font-size="16">${hud}</text>
   ${shieldBarSvg}
+  ${heatMeterSvg}
   <text x="780" y="27" text-anchor="end" fill="${p.ship}" font-family="monospace" font-weight="bold" font-size="14">${title || p.label}</text>
   ${enemiesSvg}
   ${bulletsSvg}

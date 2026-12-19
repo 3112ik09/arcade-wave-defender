@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createState } from "../src/sim.js";
-import { getThemePalette, renderSvgFrame, renderShieldBarSvg, formatWaveBanner } from "../src/renderer.js";
+import { getThemePalette, renderSvgFrame, renderShieldBarSvg, renderHeatMeterSvg, formatWaveBanner } from "../src/renderer.js";
 
 test("neon wind theme palette is active", () => {
   const p = getThemePalette();
@@ -25,6 +25,23 @@ test("renderShieldBarSvg renders shield bar correctly", () => {
   state.ship.shield = 3;
   const svg = renderSvgFrame(state);
   assert.match(svg, /shield-bar/);
+});
+
+test("renderHeatMeterSvg renders heat meter bar correctly using state.ship.heat ?? 0", () => {
+  const heatSvg = renderHeatMeterSvg(45, 100);
+  assert.match(heatSvg, /<g class="heat-meter"/);
+  assert.match(heatSvg, /HEAT/);
+  assert.match(heatSvg, /<rect/);
+
+  const state = createState();
+  state.ship.heat = 75;
+  const svg = renderSvgFrame(state);
+  assert.match(svg, /heat-meter/);
+
+  // safe if undefined (defaults to 0)
+  delete state.ship.heat;
+  const svgUndefined = renderSvgFrame(state);
+  assert.match(svgUndefined, /heat-meter/);
 });
 
 test("formatWaveBanner returns BOSS WAVE on every 5th wave else WAVE <n>", () => {
