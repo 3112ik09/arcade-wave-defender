@@ -1,0 +1,17 @@
+{
+  "agent": "ship",
+  "features": [
+    {
+      "id": "twin-laser",
+      "check": "test:twin-laser fires two parallel bullets"
+    },
+    {
+      "id": "ship-shield",
+      "check": "test:ship starts with active shield"
+    },
+    {
+      "id": "twin-bonus",
+      "check": "test:twin-laser awards +5 bonus score per defeated enemy"
+    }
+  ]
+}
