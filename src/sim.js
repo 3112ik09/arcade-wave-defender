@@ -1,4 +1,4 @@
-import { createShip, moveShip, createShipBullets } from "./ship.js";
+import { createShip, moveShip, createShipBullets, coolShip, canFire, heatShip } from "./ship.js";
 import { spawnWave } from "./waves.js";
 
 export const WORLD = { width: 800, height: 600 };
@@ -24,15 +24,15 @@ export function stepGame(state, input = {}, dt = 1 / 60) {
 
   const dir = (input.right ? 1 : 0) - (input.left ? 1 : 0);
   let ship = moveShip(state.ship, dir, dt, state.width);
-  ship = { ...ship, cooldown: Math.max(0, ship.cooldown - dt) };
+  ship = coolShip({ ...ship, cooldown: Math.max(0, ship.cooldown - dt) }, dt);
 
   let bullets = state.bullets
     .map((b) => ({ ...b, y: b.y + b.vy * dt }))
     .filter((b) => b.y > -20);
 
-  if (input.fire && ship.cooldown <= 0) {
+  if (input.fire && ship.cooldown <= 0 && canFire(ship)) {
     bullets = bullets.concat(createShipBullets(ship));
-    ship = { ...ship, cooldown: 0.22 };
+    ship = { ...heatShip(ship), cooldown: 0.22 };
   }
 
   let enemies = state.enemies.map((e) => {
