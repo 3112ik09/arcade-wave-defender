@@ -51,6 +51,14 @@ export function dashShip(ship, dir, worldWidth = 800) {
   return { ...ship, x: clampedX };
 }
 
+export const MAX_SPEED = 520;
+
+export function upgradeThrusters(ship, bonus = 40) {
+  const current = Number.isFinite(ship.speed) ? ship.speed : 0;
+  const gain = Number.isFinite(bonus) ? bonus : 0;
+  return { ...ship, speed: Math.min(MAX_SPEED, current + gain) };
+}
+
 export function createShipBullets(ship) {
   if (ship.weapon === "twin") {
     return [

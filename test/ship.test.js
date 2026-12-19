@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createShip, createShipBullets, dashShip, rechargeShield, absorbHit, coolShip, heatShip } from "../src/ship.js";
+import { createShip, createShipBullets, dashShip, rechargeShield, absorbHit, coolShip, heatShip, upgradeThrusters } from "../src/ship.js";
 import { createState, stepGame } from "../src/sim.js";
 
 test("twin-laser fires two parallel bullets", () => {
@@ -31,6 +31,16 @@ test("twin-laser awards +5 bonus score per defeated enemy", () => {
   s.enemies = [{ x: s.ship.x - 14, y: s.ship.y - 24, vx: 0, hp: 1, type: "grunt", points: 10 }];
   const next = stepGame(s, { fire: true }, 1 / 60);
   assert.equal(next.score, 15);
+});
+
+test("upgradeThrusters adds speed bonus and caps at 520", () => {
+  const ship = createShip();
+  assert.equal(upgradeThrusters(ship).speed, 380);
+  assert.equal(upgradeThrusters(ship, 100).speed, 440);
+  assert.equal(upgradeThrusters(ship, 1000).speed, 520);
+  assert.equal(upgradeThrusters({ ...ship, speed: 500 }).speed, 520);
+  assert.equal(upgradeThrusters(ship, NaN).speed, 340);
+  assert.equal(ship.speed, 340);
 });
 
 test("rechargeShield adds shield and caps at 3", () => {
