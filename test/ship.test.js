@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createShip, createShipBullets, dashShip, rechargeShield, absorbHit } from "../src/ship.js";
+import { createShip, createShipBullets, dashShip, rechargeShield, absorbHit, coolShip, heatShip } from "../src/ship.js";
 import { createState, stepGame } from "../src/sim.js";
 
 test("twin-laser fires two parallel bullets", () => {
@@ -51,4 +51,36 @@ test("absorbHit reduces shield before lives", () => {
   assert.equal(hit2.lives, 2);
   assert.equal(absorbHit({ ...hit2, lives: 0 }).lives, 0);
   assert.equal(ship.shield, 1);
+});
+
+test("firing adds 12 heat and heat cools 18/sec within 0..100", () => {
+  const s = createState();
+  assert.equal(s.ship.heat, 0);
+  const fired = stepGame(s, { fire: true }, 1 / 60);
+  assert.ok(Math.abs(fired.ship.heat - 12) < 1e-9);
+  const cooled = stepGame(fired, {}, 1 / 60);
+  assert.ok(Math.abs(cooled.ship.heat - (12 - 18 / 60)) < 1e-9);
+  assert.equal(coolShip({ ...s.ship, heat: 5 }, 1).heat, 0);
+  assert.equal(heatShip({ ...s.ship, heat: 95 }).heat, 100);
+});
+
+test("overheating pauses firing until heat cools down", () => {
+  let s = createState();
+  s.enemies = [{ x: 0, y: -1000, vx: 0, hp: 99, type: "grunt", points: 10 }];
+  s.ship = { ...s.ship, heat: 90 };
+  s = stepGame(s, { fire: true }, 1 / 60);
+  assert.ok(s.ship.heat > 99 && s.ship.overheated);
+  const bulletsBefore = s.bullets.length;
+  // Wait out the weapon cooldown, then try to fire while overheated.
+  for (let i = 0; i < 20; i++) s = stepGame(s, {}, 1 / 60);
+  assert.ok(s.ship.overheated);
+  const locked = stepGame(s, { fire: true }, 1 / 60);
+  assert.equal(locked.bullets.length, s.bullets.length);
+  assert.ok(bulletsBefore > 0);
+  // Cool until below resume threshold, then firing works again.
+  for (let i = 0; i < 120; i++) s = stepGame(s, {}, 1 / 60);
+  assert.equal(s.ship.overheated, false);
+  const bullets = s.bullets.length;
+  s = stepGame(s, { fire: true }, 1 / 60);
+  assert.ok(s.bullets.length > bullets);
 });
