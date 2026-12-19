@@ -46,6 +46,16 @@ export function createBonusUfo(wave = 1) {
 
 export function spawnWave(wave = 1) {
   const enemies = [];
+  if (isBossWave(wave)) {
+    enemies.push({
+      x: 400,
+      y: 90,
+      vx: 30,
+      hp: 6,
+      type: "boss",
+      points: 150,
+    });
+  }
   const cols = 6;
   const rows = 2;
   const speed = getEnemySpeed(wave);
@@ -55,7 +65,7 @@ export function spawnWave(wave = 1) {
       const diverSpeed = Math.min(220, (isDiver ? 75 : 45) + wave * 8);
       enemies.push({
         x: 150 + c * 95,
-        y: 80 + r * 55,
+        y: 150 + r * 55,
         vx: isDiver ? diverSpeed : speed,
         hp: 1,
         type: isDiver ? "diver" : "grunt",

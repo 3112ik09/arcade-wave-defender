@@ -97,6 +97,11 @@ export function drawEnemySvg(e, p) {
   const hpPips = hp > 1
     ? `<g class="enemy-hp-pips"><text x="${e.x.toFixed(1)}" y="${(e.y - 18).toFixed(1)}" fill="#ffffff" font-family="monospace" font-size="11" text-anchor="middle">HP: ${hp}</text></g>`
     : "";
+  if (e.type === "boss") {
+    const x = e.x;
+    const y = e.y;
+    return `${hpPips}<g class="boss-enemy"><rect x="${(x - 36).toFixed(1)}" y="${(y - 20).toFixed(1)}" width="72" height="34" rx="8" fill="#7c3aed" stroke="#f43f5e" stroke-width="2.5"/><polygon points="${x},${y - 26} ${x - 14},${y - 20} ${x + 14},${y - 20}" fill="#f43f5e"/><circle cx="${x - 20}" cy="${y - 3}" r="4" fill="#38bdf8"/><circle cx="${x + 20}" cy="${y - 3}" r="4" fill="#38bdf8"/></g>`;
+  }
   if (e.type === "diver") {
     const x = e.x;
     const y = e.y;
@@ -178,6 +183,24 @@ export function renderShieldBarSvg(shield, max = 3) {
   return `<g class="shield-bar" aria-label="Shields">${rects}</g>`;
 }
 
+export function renderBossHealthBarSvg(enemies) {
+  const boss = enemies ? enemies.find((e) => e.type === "boss") : null;
+  if (!boss) return "";
+  const maxHp = 6;
+  const hp = Math.max(0, Math.min(boss.hp ?? maxHp, maxHp));
+  const barWidth = 220;
+  const barHeight = 12;
+  const startX = 290;
+  const startY = 52;
+  const fillWidth = (hp / maxHp) * barWidth;
+
+  return `<g class="boss-health-bar" aria-label="Boss HP">
+    <text x="${startX + barWidth / 2}" y="${startY - 4}" fill="#f43f5e" font-family="monospace" font-weight="bold" font-size="12" text-anchor="middle">BOSS MOTHERSHIP</text>
+    <rect x="${startX}" y="${startY}" width="${barWidth}" height="${barHeight}" rx="4" fill="rgba(255,255,255,0.15)" stroke="#f43f5e" stroke-width="1.5"/>
+    <rect x="${startX}" y="${startY}" width="${fillWidth.toFixed(1)}" height="${barHeight}" rx="4" fill="#f43f5e"/>
+  </g>`;
+}
+
 export function renderHeatMeterSvg(heat = 0, max = 100) {
   const current = Math.max(0, Math.min(heat, max));
   const barWidth = 80;
@@ -217,6 +240,7 @@ export function renderSvgFrame(state, title = "") {
   const shieldBarSvg = renderShieldBarSvg(shield, 3);
   const heat = state.ship && typeof state.ship.heat === "number" ? state.ship.heat : 0;
   const heatMeterSvg = renderHeatMeterSvg(heat, 100);
+  const bossHealthBarSvg = renderBossHealthBarSvg(state.enemies);
   const hud = `${formatWaveBanner(state.wave)} | SCORE ${state.score} | LIVES ${state.lives} | MODEL ${state.ship.model || "classic"} | ${formatComboLabel(state.score)}`;
 
   const dangerTint = state.enemies.some((e) => e.y > 380)
@@ -232,6 +256,7 @@ export function renderSvgFrame(state, title = "") {
   <text x="20" y="27" fill="${p.text}" font-family="monospace" font-weight="bold" font-size="16">${hud}</text>
   ${shieldBarSvg}
   ${heatMeterSvg}
+  ${bossHealthBarSvg}
   <text x="780" y="27" text-anchor="end" fill="${p.ship}" font-family="monospace" font-weight="bold" font-size="14">${title || p.label}</text>
   ${enemiesSvg}
   ${bulletsSvg}

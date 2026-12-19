@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createState } from "../src/sim.js";
-import { getThemePalette, renderSvgFrame, renderShieldBarSvg, renderHeatMeterSvg, formatWaveBanner, formatComboLabel } from "../src/renderer.js";
+import { getThemePalette, renderSvgFrame, renderShieldBarSvg, renderHeatMeterSvg, renderBossHealthBarSvg, formatWaveBanner, formatComboLabel } from "../src/renderer.js";
 
 test("neon wind theme palette is active", () => {
   const p = getThemePalette();
@@ -107,6 +107,23 @@ test("formatComboLabel returns correct tier labels ROOKIE, ACE, LEGEND", () => {
   state.score = 350;
   const svg = renderSvgFrame(state);
   assert.match(svg, /LEGEND/);
+});
+
+test("renderBossHealthBarSvg renders boss health bar when type === 'boss' enemy is present", () => {
+  const noBossSvg = renderBossHealthBarSvg([{ type: "grunt", hp: 1 }]);
+  assert.equal(noBossSvg, "");
+
+  const boss = { type: "boss", hp: 4, x: 400, y: 90 };
+  const bossBarSvg = renderBossHealthBarSvg([boss]);
+  assert.match(bossBarSvg, /class="boss-health-bar"/);
+  assert.match(bossBarSvg, /BOSS MOTHERSHIP/);
+
+  const state = createState();
+  state.wave = 5;
+  state.enemies = [boss];
+  const svg = renderSvgFrame(state);
+  assert.match(svg, /boss-health-bar/);
+  assert.match(svg, /boss-enemy/);
 });
 
 
