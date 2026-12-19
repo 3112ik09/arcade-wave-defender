@@ -65,3 +65,24 @@ export function spawnWave(wave = 1) {
   }
   return enemies;
 }
+
+export function spawnZigZagWave(wave = 1) {
+  const enemies = [];
+  const count = 6;
+  const speed = getEnemySpeed(wave);
+  for (let i = 0; i < count; i++) {
+    enemies.push({
+      x: 120 + i * 95,
+      y: 90 + (i % 2 === 0 ? 0 : 40),
+      vx: speed,
+      vy: 30,
+      amplitude: 35,
+      frequency: 2,
+      startY: 90 + (i % 2 === 0 ? 0 : 40),
+      hp: wave >= 2 ? 2 : 1,
+      type: i % 3 === 0 ? "diver" : "grunt",
+      points: i % 3 === 0 ? 25 : 10,
+    });
+  }
+  return enemies;
+}
