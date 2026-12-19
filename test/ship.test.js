@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createShip, createShipBullets } from "../src/ship.js";
+import { createShip, createShipBullets, dashShip } from "../src/ship.js";
 import { createState, stepGame } from "../src/sim.js";
 
 test("twin-laser fires two parallel bullets", () => {
@@ -8,6 +8,17 @@ test("twin-laser fires two parallel bullets", () => {
   const bullets = createShipBullets(ship);
   assert.equal(bullets.length, 2);
   assert.ok(bullets[0].x < ship.x && bullets[1].x > ship.x);
+});
+
+test("dashShip moves 90px and clamps to world bounds", () => {
+  const ship = createShip();
+  assert.equal(dashShip(ship, 1).x, ship.x + 90);
+  assert.equal(dashShip(ship, -1).x, ship.x - 90);
+  assert.equal(dashShip(ship, 0).x, ship.x);
+  assert.equal(dashShip({ ...ship, x: 760 }, 1).x, 776);
+  assert.equal(dashShip({ ...ship, x: 40 }, -1).x, 24);
+  assert.equal(dashShip({ ...ship, x: 500 }, 1, 600).x, 576);
+  assert.equal(ship.x, 400);
 });
 
 test("ship starts with active shield", () => {

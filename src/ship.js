@@ -16,6 +16,13 @@ export function moveShip(ship, dir, dt, worldWidth = 800) {
   return { ...ship, x: clampedX };
 }
 
+export function dashShip(ship, dir, worldWidth = 800) {
+  const step = dir > 0 ? 1 : dir < 0 ? -1 : 0;
+  const nextX = ship.x + step * 90;
+  const clampedX = Math.max(24, Math.min(worldWidth - 24, nextX));
+  return { ...ship, x: clampedX };
+}
+
 export function createShipBullets(ship) {
   if (ship.weapon === "twin") {
     return [
