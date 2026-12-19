@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createShip, createShipBullets, dashShip, rechargeShield, absorbHit, coolShip, heatShip, upgradeThrusters, getBulletSpeed, tickInvulnerability, setOverdrive, BASE_FIRE_COOLDOWN } from "../src/ship.js";
+import { createShip, createShipBullets, dashShip, rechargeShield, absorbHit, coolShip, heatShip, upgradeThrusters, getBulletSpeed, tickInvulnerability, setOverdrive, BASE_FIRE_COOLDOWN, getPlaneTelemetry } from "../src/ship.js";
 import { createState, stepGame } from "../src/sim.js";
 
 test("twin-laser fires two parallel bullets", () => {
@@ -126,6 +126,15 @@ test("setOverdrive halves fire cooldown when active and restores it when off", (
   assert.equal(setOverdrive(ship, undefined).fireCooldown, BASE_FIRE_COOLDOWN);
   assert.equal(on.x, ship.x);
   assert.equal(ship.overdrive, undefined);
+});
+
+test("getPlaneTelemetry returns model, weapon, shield, speed and heat", () => {
+  const ship = createShip();
+  assert.deepEqual(getPlaneTelemetry(ship), { model: "starfighter", weapon: "twin", shield: 2, speed: 340, heat: 0 });
+  const hot = { ...ship, weapon: "spread", shield: 1, speed: 400, heat: 42, x: 100 };
+  assert.deepEqual(getPlaneTelemetry(hot), { model: "starfighter", weapon: "spread", shield: 1, speed: 400, heat: 42 });
+  assert.deepEqual(Object.keys(getPlaneTelemetry(ship)), ["model", "weapon", "shield", "speed", "heat"]);
+  assert.equal(ship.heat, 0);
 });
 
 test("tickInvulnerability counts down and clamps at 0", () => {

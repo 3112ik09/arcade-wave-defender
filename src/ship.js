@@ -92,6 +92,12 @@ export function applyWeaponUpgrade(ship, score) {
   return ship;
 }
 
+// Read-only snapshot of ship status for HUD/telemetry; does not mutate the ship.
+export function getPlaneTelemetry(ship) {
+  const { model, weapon, shield, speed, heat } = ship || {};
+  return { model, weapon, shield, speed, heat };
+}
+
 export function createShipBullets(ship) {
   const speed = getBulletSpeed(ship);
   if (ship.weapon === "twin") {
