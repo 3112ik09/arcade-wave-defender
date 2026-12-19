@@ -46,6 +46,17 @@ export function createBonusUfo(wave = 1) {
 
 export function spawnWave(wave = 1) {
   const enemies = [];
+  if (isBossWave(wave)) {
+    enemies.push({
+      x: 320,
+      y: 90,
+      vx: getEnemySpeed(wave) * 0.5,
+      hp: 6,
+      type: "boss",
+      points: 150,
+    });
+    return enemies;
+  }
   const cols = 6;
   const rows = 2;
   const speed = getEnemySpeed(wave);

@@ -83,5 +83,18 @@ test("spawnZigZagWave spawns enemies with zigzag formation properties", () => {
   }
 });
 
+test("spawnWave creates mothership boss on every 5th wave", () => {
+  const wave5Enemies = spawnWave(5);
+  assert.equal(wave5Enemies.length, 1);
+  const boss = wave5Enemies[0];
+  assert.equal(boss.type, "boss");
+  assert.equal(boss.hp, 6);
+  assert.equal(boss.points, 150);
+
+  const wave1Enemies = spawnWave(1);
+  assert.ok(wave1Enemies.length > 1);
+  assert.equal(wave1Enemies.every(e => e.type !== "boss"), true);
+});
+
 
 
