@@ -4,13 +4,14 @@ export function spawnWave(wave = 1) {
   const rows = 2;
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
+      const isDiver = r === 0 && c % 2 === 0;
       enemies.push({
         x: 150 + c * 95,
         y: 80 + r * 55,
-        vx: 45 + wave * 8,
+        vx: (isDiver ? 75 : 45) + wave * 8,
         hp: 1,
-        type: "grunt",
-        points: 10,
+        type: isDiver ? "diver" : "grunt",
+        points: isDiver ? 25 : 10,
       });
     }
   }

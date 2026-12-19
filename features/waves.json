@@ -1,0 +1,9 @@
+{
+  "agent": "waves",
+  "features": [
+    {
+      "id": "dive-bomber-wave",
+      "check": "test:spawnWave includes high-value diver enemies"
+    }
+  ]
+}
