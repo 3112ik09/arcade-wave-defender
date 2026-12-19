@@ -1,11 +1,10 @@
-# Visuals Agent Backlog (`agent/visuals`)
-- [ ] Add starfield background coordinates generator `getStarfield(count)` in `src/renderer.js` + unit test.
-- [ ] Add combo badge formatter `formatComboLabel(score)` + unit test.
-- [ ] Add wave transition banner text `formatWaveBanner(wave)` + unit test.
-- [ ] Add shield bar SVG snippet `renderShieldBar(shield)` + unit test.
-- [ ] Add danger alert tint when enemies pass `y > 380` + unit test.
-- [ ] Add weapon indicator pill in SVG HUD + unit test.
-- [ ] Add enemy HP pip rendering for multi-HP enemies + unit test.
-- [ ] Add high-contrast accessibility palette helper `getAccessiblePalette()` + unit test.
-- [ ] Add compact scoreboard footer in SVG frame + unit test.
-- [ ] Add game-over overlay SVG helper `renderGameOverOverlay(state)` + unit test.
+# Visuals & HUD Agent Backlog (`agent/visuals`)
+- [ ] In `src/renderer.js`, add `renderShieldBarSvg(shield, max = 3)` and draw it in the top HUD of `renderSvgFrame` + unit test in `test/visuals.test.js`.
+- [ ] In `src/renderer.js`, add `formatWaveBanner(wave)` returning `"BOSS WAVE"` on every 5th wave else `"WAVE <n>"` + unit test in `test/visuals.test.js`.
+- [ ] In `src/renderer.js`, render a weapon heat/status meter bar in `renderSvgFrame` using `state.ship.heat ?? 0` (safe if undefined) + unit test in `test/visuals.test.js`.
+- [ ] In `src/renderer.js`, add danger alert red tint overlay in `renderSvgFrame` when any enemy has `y > 380` + unit test in `test/visuals.test.js`.
+- [ ] In `src/renderer.js`, render thruster flame glow pulsing with `state.tick` on the Starfighter model in `drawShipSvg` + unit test in `test/visuals.test.js`.
+- [ ] In `src/renderer.js`, render enemy HP pips above any enemy with `e.hp > 1` in `drawEnemySvg` + unit test in `test/visuals.test.js`.
+- [ ] In `src/renderer.js`, add `formatComboLabel(score)` returning tier labels (`ROOKIE`, `ACE`, `LEGEND`) and display in HUD + unit test in `test/visuals.test.js`.
+- [ ] In `src/renderer.js`, add `renderBossHealthBarSvg(enemies)` showing boss HP bar when a `type === "boss"` enemy is present + unit test in `test/visuals.test.js`.
+- [ ] In `src/renderer.js`, add `renderGameOverOverlay(state)` SVG helper + unit test in `test/visuals.test.js`.
