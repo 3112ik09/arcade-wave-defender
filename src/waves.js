@@ -6,6 +6,16 @@ export function getWaveClearBonus(wave) {
   return wave * 50;
 }
 
+export function getDifficultyLabel(wave) {
+  if (wave < 3) {
+    return "EASY";
+  }
+  if (wave <= 6) {
+    return "NORMAL";
+  }
+  return "HARD";
+}
+
 export function spawnWave(wave = 1) {
   const enemies = [];
   const cols = 6;
