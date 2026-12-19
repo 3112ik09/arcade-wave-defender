@@ -59,7 +59,8 @@ export function stepGame(state, input = {}, dt = 1 / 60) {
       const target = enemies[hitIndex];
       const nextHp = target.hp - 1;
       if (nextHp <= 0) {
-        score += target.points;
+        const twinBonus = ship.weapon === "twin" ? 5 : 0;
+        score += target.points + twinBonus;
         enemies.splice(hitIndex, 1);
       } else {
         enemies[hitIndex] = { ...target, hp: nextHp };
