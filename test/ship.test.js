@@ -45,6 +45,33 @@ test("twin-laser awards +5 bonus score per defeated enemy", () => {
   assert.equal(next.score, 15);
 });
 
+test("spread weapon fires a 3-way fan once score reaches 150", () => {
+  const ship = { ...createShip(), weapon: "spread" };
+  const fan = createShipBullets(ship);
+  assert.equal(fan.length, 3);
+  assert.ok(fan[0].vx < 0 && fan[1].vx === 0 && fan[2].vx > 0);
+  assert.ok(fan.every((b) => b.vy === -getBulletSpeed(ship)));
+
+  const far = { x: 0, y: -1000, vx: 0, hp: 99, type: "grunt", points: 10 };
+  const low = createState();
+  low.score = 149;
+  low.enemies = [far];
+  const lowNext = stepGame(low, { fire: true }, 1 / 60);
+  assert.equal(lowNext.ship.weapon, "twin");
+  assert.equal(lowNext.bullets.length, 2);
+
+  const high = createState();
+  high.score = 150;
+  high.enemies = [far];
+  const highNext = stepGame(high, { fire: true }, 1 / 60);
+  assert.equal(highNext.ship.weapon, "spread");
+  assert.equal(highNext.bullets.length, 3);
+  assert.ok(highNext.bullets[0].x < highNext.bullets[2].x);
+  const later = stepGame(highNext, {}, 1 / 60);
+  assert.ok(later.bullets[0].x < highNext.bullets[0].x);
+  assert.ok(later.bullets[2].x > highNext.bullets[2].x);
+});
+
 test("upgradeThrusters adds speed bonus and caps at 520", () => {
   const ship = createShip();
   assert.equal(upgradeThrusters(ship).speed, 380);
