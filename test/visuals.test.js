@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createState } from "../src/sim.js";
-import { getThemePalette, renderSvgFrame } from "../src/renderer.js";
+import { getThemePalette, renderSvgFrame, renderShieldBarSvg } from "../src/renderer.js";
 
 test("neon wind theme palette is active", () => {
   const p = getThemePalette();
@@ -15,3 +15,15 @@ test("animated cosmic wind and starfield render into SVG", () => {
   assert.match(svg, /<path/);
   assert.match(svg, /NEON WIND/);
 });
+
+test("renderShieldBarSvg renders shield bar correctly", () => {
+  const barSvg = renderShieldBarSvg(2, 3);
+  assert.match(barSvg, /<g class="shield-bar"/);
+  assert.match(barSvg, /<rect/);
+
+  const state = createState();
+  state.ship.shield = 3;
+  const svg = renderSvgFrame(state);
+  assert.match(svg, /shield-bar/);
+});
+
