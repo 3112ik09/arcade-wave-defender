@@ -1,0 +1,11 @@
+# Visuals Agent Backlog (`agent/visuals`)
+- [ ] Add starfield background coordinates generator `getStarfield(count)` in `src/renderer.js` + unit test.
+- [ ] Add combo badge formatter `formatComboLabel(score)` + unit test.
+- [ ] Add wave transition banner text `formatWaveBanner(wave)` + unit test.
+- [ ] Add shield bar SVG snippet `renderShieldBar(shield)` + unit test.
+- [ ] Add danger alert tint when enemies pass `y > 380` + unit test.
+- [ ] Add weapon indicator pill in SVG HUD + unit test.
+- [ ] Add enemy HP pip rendering for multi-HP enemies + unit test.
+- [ ] Add high-contrast accessibility palette helper `getAccessiblePalette()` + unit test.
+- [ ] Add compact scoreboard footer in SVG frame + unit test.
+- [ ] Add game-over overlay SVG helper `renderGameOverOverlay(state)` + unit test.

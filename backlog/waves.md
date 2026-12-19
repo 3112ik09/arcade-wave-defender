@@ -1,0 +1,11 @@
+# Waves Agent Backlog (`agent/waves`)
+- [ ] Add boss wave helper `isBossWave(wave)` (every 5th wave) + unit test.
+- [ ] Add wave clear bonus `getWaveClearBonus(wave)` returning `wave * 50` + unit test.
+- [ ] Add difficulty label `getDifficultyLabel(wave)` (EASY / NORMAL / HARD) + unit test.
+- [ ] Add enemy speed scaling cap `getEnemySpeed(wave)` (max 220) + unit test.
+- [ ] Add Zig-Zag formation generator `spawnZigZagWave(wave)` + unit test.
+- [ ] Add armored enemy type (`hp: 2, points: 25`) starting wave 3 + unit test.
+- [ ] Add remaining enemy threat score `computeWaveThreat(enemies)` + unit test.
+- [ ] Add wave summary object `describeWave(wave, enemies)` + unit test.
+- [ ] Add bonus UFO spawn helper `createBonusUfo(wave)` + unit test.
+- [ ] Add minimum safe spawn height check in `spawnWave` + unit test.

@@ -1,0 +1,54 @@
+{
+  "baseBranch": "main",
+  "integrationBranch": "ready-for-morning",
+  "branchPatterns": [
+    "agent/*",
+    "feature/*"
+  ],
+  "contractsFile": "CONTRACTS.md",
+  "agents": [
+    {
+      "id": "ship",
+      "branch": "agent/ship",
+      "owns": [
+        "src/ship.js"
+      ],
+      "model": "anthropic:claude-sonnet-4-5"
+    },
+    {
+      "id": "visuals",
+      "branch": "agent/visuals",
+      "owns": [
+        "src/renderer.js",
+        "index.html"
+      ],
+      "model": "google:gemini-3.5-flash-lite"
+    },
+    {
+      "id": "waves",
+      "branch": "agent/waves",
+      "owns": [
+        "src/waves.js",
+        "src/sim.js"
+      ],
+      "model": "google:gemini-3.5-flash-lite"
+    }
+  ],
+  "commands": {
+    "build": "",
+    "test": "npm test",
+    "playtest": "npm run playtest"
+  },
+  "limits": {
+    "maxHours": 8,
+    "maxCycles": 12,
+    "maxFixAttempts": 3,
+    "maxTirionCallsPerShift": 60
+  },
+  "sonar": {
+    "projectKey": "3112ik09_arcade-wave-defender",
+    "waitForAnalysis": false,
+    "rollbackOnRedGate": true,
+    "maxIssuesPerCycle": 2
+  }
+}

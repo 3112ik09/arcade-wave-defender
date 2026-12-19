@@ -1,0 +1,11 @@
+# Ship Agent Backlog (`agent/ship`)
+- [ ] Add ship dash burst helper `dashShip(ship, dir)` clamped to world bounds + unit test.
+- [ ] Add rapid-fire overdrive mode toggle `setOverdrive(ship, active)` + unit test.
+- [ ] Add shield recharge helper `rechargeShield(ship, amount)` capped at max 3 + unit test.
+- [ ] Add heat/overheat tracking `updateWeaponHeat(ship, fired, dt)` + unit test.
+- [ ] Add triple-spread weapon option `weapon: "spread"` in `createShipBullets` + unit test.
+- [ ] Add invulnerability timer helper `tickInvulnerability(ship, dt)` + unit test.
+- [ ] Add ship speed upgrade `upgradeThrusters(ship, bonus)` capped at 520 + unit test.
+- [ ] Add emergency shield absorb `absorbHit(ship)` returning remaining shield + unit test.
+- [ ] Add bullet velocity upgrade helper `getBulletSpeed(ship)` + unit test.
+- [ ] Add ship telemetry summary `getShipStatus(ship)` + unit test.

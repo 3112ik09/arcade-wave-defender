@@ -1,0 +1,12 @@
+{
+  "name": "arcade-wave-defender",
+  "version": "0.1.0",
+  "description": "2D Canvas Space Invaders target game built overnight by parallel AI agents orchestrated by Branch Keeper.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "playtest": "node scripts/playtest.js",
+    "record": "node scripts/playtest.js --record media/latest"
+  }
+}

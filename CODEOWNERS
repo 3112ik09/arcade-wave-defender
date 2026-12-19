@@ -1,0 +1,5 @@
+src/ship.js      @agent-ship
+src/renderer.js  @agent-visuals
+index.html       @agent-visuals
+src/waves.js     @agent-waves
+src/sim.js       @agent-waves @agent-ship
