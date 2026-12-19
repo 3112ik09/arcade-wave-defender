@@ -32,6 +32,18 @@ export function computeWaveThreat(enemies) {
   }, 0);
 }
 
+export function createBonusUfo(wave = 1) {
+  const speed = Math.min(280, 120 + wave * 15);
+  return {
+    x: -30,
+    y: 50,
+    vx: speed,
+    hp: 1,
+    type: "ufo",
+    points: 50,
+  };
+}
+
 export function spawnWave(wave = 1) {
   const enemies = [];
   const cols = 6;
