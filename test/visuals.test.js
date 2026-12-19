@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createState } from "../src/sim.js";
-import { getThemePalette, renderSvgFrame, renderShieldBarSvg, renderHeatMeterSvg, renderBossHealthBarSvg, formatWaveBanner, formatComboLabel } from "../src/renderer.js";
+import { getThemePalette, renderSvgFrame, renderShieldBarSvg, renderHeatMeterSvg, renderBossHealthBarSvg, renderGameOverOverlay, formatWaveBanner, formatComboLabel } from "../src/renderer.js";
 
 test("neon wind theme palette is active", () => {
   const p = getThemePalette();
@@ -124,6 +124,28 @@ test("renderBossHealthBarSvg renders boss health bar when type === 'boss' enemy 
   const svg = renderSvgFrame(state);
   assert.match(svg, /boss-health-bar/);
   assert.match(svg, /boss-enemy/);
+});
+
+test("renderGameOverOverlay renders game over overlay when lives <= 0", () => {
+  const aliveState = createState();
+  aliveState.lives = 3;
+  assert.equal(renderGameOverOverlay(aliveState), "");
+  const aliveSvg = renderSvgFrame(aliveState);
+  assert.equal(aliveSvg.includes("GAME OVER"), false);
+
+  const deadState = createState();
+  deadState.lives = 0;
+  deadState.score = 420;
+  deadState.wave = 3;
+  const overlaySvg = renderGameOverOverlay(deadState);
+  assert.match(overlaySvg, /class="game-over-overlay"/);
+  assert.match(overlaySvg, /GAME OVER/);
+  assert.match(overlaySvg, /FINAL SCORE: 420/);
+  assert.match(overlaySvg, /WAVE 3/);
+
+  const frameSvg = renderSvgFrame(deadState);
+  assert.match(frameSvg, /game-over-overlay/);
+  assert.match(frameSvg, /GAME OVER/);
 });
 
 
