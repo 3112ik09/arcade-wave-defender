@@ -1,3 +1,7 @@
+export function formatWaveBanner(wave) {
+  return wave > 0 && wave % 5 === 0 ? "BOSS WAVE" : `WAVE ${wave}`;
+}
+
 export function getThemePalette() {
   return {
     bg: "#120726",
@@ -137,7 +141,7 @@ export function renderCanvas(ctx, state) {
   ctx.fillRect(0, 0, state.width, 42);
   ctx.fillStyle = p.text;
   ctx.font = "bold 16px monospace";
-  ctx.fillText(`WAVE ${state.wave}  |  SCORE ${state.score}  |  LIVES ${state.lives}`, 20, 27);
+  ctx.fillText(`${formatWaveBanner(state.wave)}  |  SCORE ${state.score}  |  LIVES ${state.lives}`, 20, 27);
 }
 
 export function renderShieldBarSvg(shield, max = 3) {
@@ -180,7 +184,7 @@ export function renderSvgFrame(state, title = "") {
   const shipSvg = drawShipSvg(state.ship, p);
   const shield = state.ship && typeof state.ship.shield === "number" ? state.ship.shield : 3;
   const shieldBarSvg = renderShieldBarSvg(shield, 3);
-  const hud = `WAVE ${state.wave} | SCORE ${state.score} | LIVES ${state.lives} | MODEL ${state.ship.model || "classic"}`;
+  const hud = `${formatWaveBanner(state.wave)} | SCORE ${state.score} | LIVES ${state.lives} | MODEL ${state.ship.model || "classic"}`;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${state.width} ${state.height}" width="${state.width}" height="${state.height}">
   <rect width="100%" height="100%" fill="${p.bg}"/>

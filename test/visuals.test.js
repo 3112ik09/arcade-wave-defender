@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createState } from "../src/sim.js";
-import { getThemePalette, renderSvgFrame, renderShieldBarSvg } from "../src/renderer.js";
+import { getThemePalette, renderSvgFrame, renderShieldBarSvg, formatWaveBanner } from "../src/renderer.js";
 
 test("neon wind theme palette is active", () => {
   const p = getThemePalette();
@@ -26,4 +26,13 @@ test("renderShieldBarSvg renders shield bar correctly", () => {
   const svg = renderSvgFrame(state);
   assert.match(svg, /shield-bar/);
 });
+
+test("formatWaveBanner returns BOSS WAVE on every 5th wave else WAVE <n>", () => {
+  assert.equal(formatWaveBanner(1), "WAVE 1");
+  assert.equal(formatWaveBanner(4), "WAVE 4");
+  assert.equal(formatWaveBanner(5), "BOSS WAVE");
+  assert.equal(formatWaveBanner(10), "BOSS WAVE");
+  assert.equal(formatWaveBanner(12), "WAVE 12");
+});
+
 
