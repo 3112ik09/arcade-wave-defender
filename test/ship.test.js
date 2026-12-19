@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createShip, createShipBullets, dashShip, rechargeShield, absorbHit, coolShip, heatShip, upgradeThrusters, getBulletSpeed, tickInvulnerability } from "../src/ship.js";
+import { createShip, createShipBullets, dashShip, rechargeShield, absorbHit, coolShip, heatShip, upgradeThrusters, getBulletSpeed, tickInvulnerability, setOverdrive, BASE_FIRE_COOLDOWN } from "../src/ship.js";
 import { createState, stepGame } from "../src/sim.js";
 
 test("twin-laser fires two parallel bullets", () => {
@@ -111,6 +111,21 @@ test("firing adds 12 heat and heat cools 18/sec within 0..100", () => {
   assert.ok(Math.abs(cooled.ship.heat - (12 - 18 / 60)) < 1e-9);
   assert.equal(coolShip({ ...s.ship, heat: 5 }, 1).heat, 0);
   assert.equal(heatShip({ ...s.ship, heat: 95 }).heat, 100);
+});
+
+test("setOverdrive halves fire cooldown when active and restores it when off", () => {
+  const ship = createShip();
+  const on = setOverdrive(ship, true);
+  assert.equal(on.overdrive, true);
+  assert.equal(on.fireCooldown, BASE_FIRE_COOLDOWN / 2);
+  assert.equal(on.fireCooldown * 2, BASE_FIRE_COOLDOWN);
+  const off = setOverdrive(on, false);
+  assert.equal(off.overdrive, false);
+  assert.equal(off.fireCooldown, BASE_FIRE_COOLDOWN);
+  assert.equal(setOverdrive(on, true).fireCooldown, BASE_FIRE_COOLDOWN / 2);
+  assert.equal(setOverdrive(ship, undefined).fireCooldown, BASE_FIRE_COOLDOWN);
+  assert.equal(on.x, ship.x);
+  assert.equal(ship.overdrive, undefined);
 });
 
 test("tickInvulnerability counts down and clamps at 0", () => {

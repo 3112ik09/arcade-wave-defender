@@ -45,6 +45,14 @@ export function heatShip(ship) {
   return { ...ship, heat, overheated: heat >= MAX_HEAT };
 }
 
+export const BASE_FIRE_COOLDOWN = 0.22;
+
+// Overdrive halves the delay between shots (seconds); inactive restores the base delay.
+export function setOverdrive(ship, active) {
+  const on = Boolean(active);
+  return { ...ship, overdrive: on, fireCooldown: on ? BASE_FIRE_COOLDOWN / 2 : BASE_FIRE_COOLDOWN };
+}
+
 export function moveShip(ship, dir, dt, worldWidth = 800) {
   const nextX = ship.x + dir * ship.speed * dt;
   const clampedX = Math.max(24, Math.min(worldWidth - 24, nextX));
