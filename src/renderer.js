@@ -205,10 +205,15 @@ export function renderSvgFrame(state, title = "") {
   const heatMeterSvg = renderHeatMeterSvg(heat, 100);
   const hud = `${formatWaveBanner(state.wave)} | SCORE ${state.score} | LIVES ${state.lives} | MODEL ${state.ship.model || "classic"}`;
 
+  const dangerTint = state.enemies.some((e) => e.y > 380)
+    ? `<rect width="100%" height="100%" fill="rgba(239, 68, 68, 0.18)" pointer-events="none"/>`
+    : "";
+
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${state.width} ${state.height}" width="${state.width}" height="${state.height}">
   <rect width="100%" height="100%" fill="${p.bg}"/>
   ${starsSvg}
   ${windSvg}
+  ${dangerTint}
   <rect x="0" y="0" width="${state.width}" height="42" fill="#1e103d" opacity="0.88"/>
   <text x="20" y="27" fill="${p.text}" font-family="monospace" font-weight="bold" font-size="16">${hud}</text>
   ${shieldBarSvg}
