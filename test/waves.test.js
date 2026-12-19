@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { spawnWave, isBossWave, getWaveClearBonus, getDifficultyLabel, getEnemySpeed, computeWaveThreat } from "../src/waves.js";
+import { spawnWave, isBossWave, getWaveClearBonus, getDifficultyLabel, getEnemySpeed, computeWaveThreat, createBonusUfo } from "../src/waves.js";
 import { createState, stepGame } from "../src/sim.js";
 
 test("spawnWave includes high-value diver enemies", () => {
@@ -59,6 +59,14 @@ test("computeWaveThreat sums hp * points across remaining enemies", () => {
   ];
   // 2*10 + 1*25 + 3*10 = 20 + 25 + 30 = 75
   assert.equal(computeWaveThreat(enemies), 75);
+});
+
+test("createBonusUfo spawns a fast 50-point UFO enemy", () => {
+  const ufo = createBonusUfo(1);
+  assert.equal(ufo.type, "ufo");
+  assert.equal(ufo.points, 50);
+  assert.equal(ufo.hp, 1);
+  assert.ok(ufo.vx > 0);
 });
 
 
