@@ -97,3 +97,10 @@ export function spawnZigZagWave(wave = 1) {
   }
   return enemies;
 }
+
+export function describeWave(wave, enemies) {
+  const diff = getDifficultyLabel(wave);
+  const threat = computeWaveThreat(enemies);
+  const typeStr = isBossWave(wave) ? "BOSS WAVE" : `WAVE ${wave}`;
+  return `${typeStr} [${diff}] - Threat: ${threat}`;
+}
