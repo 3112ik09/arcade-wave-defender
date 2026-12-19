@@ -59,14 +59,24 @@ export function upgradeThrusters(ship, bonus = 40) {
   return { ...ship, speed: Math.min(MAX_SPEED, current + gain) };
 }
 
+export const BASE_BULLET_SPEED = 460;
+export const FAST_BULLET_SPEED = 500;
+
+// Bolt speed magnitude (px/sec, upward); twin and spread weapons fire faster bolts.
+export function getBulletSpeed(ship) {
+  const weapon = ship && ship.weapon;
+  return weapon === "twin" || weapon === "spread" ? FAST_BULLET_SPEED : BASE_BULLET_SPEED;
+}
+
 export function createShipBullets(ship) {
+  const speed = getBulletSpeed(ship);
   if (ship.weapon === "twin") {
     return [
-      { x: ship.x - 14, y: ship.y - 18, vy: -500 },
-      { x: ship.x + 14, y: ship.y - 18, vy: -500 },
+      { x: ship.x - 14, y: ship.y - 18, vy: -speed },
+      { x: ship.x + 14, y: ship.y - 18, vy: -speed },
     ];
   }
-  return [{ x: ship.x, y: ship.y - 18, vy: -460 }];
+  return [{ x: ship.x, y: ship.y - 18, vy: -speed }];
 }
 
 export const MAX_SHIELD = 3;

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createShip, createShipBullets, dashShip, rechargeShield, absorbHit, coolShip, heatShip, upgradeThrusters } from "../src/ship.js";
+import { createShip, createShipBullets, dashShip, rechargeShield, absorbHit, coolShip, heatShip, upgradeThrusters, getBulletSpeed } from "../src/ship.js";
 import { createState, stepGame } from "../src/sim.js";
 
 test("twin-laser fires two parallel bullets", () => {
@@ -8,6 +8,18 @@ test("twin-laser fires two parallel bullets", () => {
   const bullets = createShipBullets(ship);
   assert.equal(bullets.length, 2);
   assert.ok(bullets[0].x < ship.x && bullets[1].x > ship.x);
+});
+
+test("getBulletSpeed is faster for twin and spread weapons", () => {
+  const ship = createShip();
+  const base = getBulletSpeed({ ...ship, weapon: "single" });
+  assert.equal(getBulletSpeed({ ...ship, weapon: "twin" }), 500);
+  assert.equal(getBulletSpeed({ ...ship, weapon: "spread" }), 500);
+  assert.equal(base, 460);
+  assert.ok(getBulletSpeed(ship) > base);
+  assert.equal(getBulletSpeed({ ...ship, weapon: undefined }), 460);
+  assert.equal(createShipBullets(ship)[0].vy, -getBulletSpeed(ship));
+  assert.equal(ship.weapon, "twin");
 });
 
 test("dashShip moves 90px and clamps to world bounds", () => {
