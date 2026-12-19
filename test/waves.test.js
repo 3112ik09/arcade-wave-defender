@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { spawnWave, isBossWave, getWaveClearBonus } from "../src/waves.js";
+import { spawnWave, isBossWave, getWaveClearBonus, getDifficultyLabel } from "../src/waves.js";
 import { createState, stepGame } from "../src/sim.js";
 
 test("spawnWave includes high-value diver enemies", () => {
@@ -32,3 +32,14 @@ test("getWaveClearBonus calculates bonus based on wave number", () => {
   assert.equal(getWaveClearBonus(3), 150);
   assert.equal(getWaveClearBonus(5), 250);
 });
+
+test("getDifficultyLabel returns correct difficulty tier based on wave", () => {
+  assert.equal(getDifficultyLabel(1), "EASY");
+  assert.equal(getDifficultyLabel(2), "EASY");
+  assert.equal(getDifficultyLabel(3), "NORMAL");
+  assert.equal(getDifficultyLabel(4), "NORMAL");
+  assert.equal(getDifficultyLabel(6), "NORMAL");
+  assert.equal(getDifficultyLabel(7), "HARD");
+  assert.equal(getDifficultyLabel(10), "HARD");
+});
+
