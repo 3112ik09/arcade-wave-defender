@@ -52,4 +52,21 @@ test("formatWaveBanner returns BOSS WAVE on every 5th wave else WAVE <n>", () =>
   assert.equal(formatWaveBanner(12), "WAVE 12");
 });
 
+test("renderSvgFrame adds danger alert red tint overlay when any enemy has y > 380", () => {
+  const state = createState();
+  // No enemy with y > 380 initially
+  const svgNormal = renderSvgFrame(state);
+  assert.equal(svgNormal.includes("rgba(239, 68, 68"), false);
+
+  // Add enemy with y <= 380
+  state.enemies = [{ x: 100, y: 200, type: "drone" }];
+  const svgHigh = renderSvgFrame(state);
+  assert.equal(svgHigh.includes("rgba(239, 68, 68"), false);
+
+  // Add enemy with y > 380
+  state.enemies = [{ x: 100, y: 385, type: "drone" }];
+  const svgDanger = renderSvgFrame(state);
+  assert.match(svgDanger, /rgba\(239, 68, 68/);
+});
+
 
