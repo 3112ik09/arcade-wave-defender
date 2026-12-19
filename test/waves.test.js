@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { spawnWave, spawnZigZagWave, isBossWave, getWaveClearBonus, getDifficultyLabel, getEnemySpeed, computeWaveThreat, createBonusUfo } from "../src/waves.js";
+import { spawnWave, spawnZigZagWave, isBossWave, getWaveClearBonus, getDifficultyLabel, getEnemySpeed, computeWaveThreat, createBonusUfo, describeWave } from "../src/waves.js";
 import { createState, stepGame } from "../src/sim.js";
 
 test("spawnWave includes high-value diver enemies", () => {
@@ -94,6 +94,20 @@ test("spawnWave creates mothership boss on every 5th wave", () => {
   const wave1Enemies = spawnWave(1);
   assert.ok(wave1Enemies.length > 1);
   assert.equal(wave1Enemies.every(e => e.type !== "boss"), true);
+});
+
+test("describeWave formats summary correctly for regular and boss waves", () => {
+  const enemies = spawnWave(1);
+  const desc = describeWave(1, enemies);
+  assert.ok(desc.includes("WAVE 1"));
+  assert.ok(desc.includes("EASY"));
+  assert.ok(desc.includes("Threat:"));
+
+  const bossEnemies = spawnWave(5);
+  const bossDesc = describeWave(5, bossEnemies);
+  assert.ok(bossDesc.includes("BOSS WAVE"));
+  assert.ok(bossDesc.includes("NORMAL"));
+  assert.ok(bossDesc.includes("Threat:"));
 });
 
 
