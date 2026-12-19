@@ -16,17 +16,24 @@ export function getDifficultyLabel(wave) {
   return "HARD";
 }
 
+export function getEnemySpeed(wave) {
+  const base = 45 + wave * 8;
+  return Math.min(220, base);
+}
+
 export function spawnWave(wave = 1) {
   const enemies = [];
   const cols = 6;
   const rows = 2;
+  const speed = getEnemySpeed(wave);
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
       const isDiver = r === 0 && c % 2 === 0;
+      const diverSpeed = Math.min(220, (isDiver ? 75 : 45) + wave * 8);
       enemies.push({
         x: 150 + c * 95,
         y: 80 + r * 55,
-        vx: (isDiver ? 75 : 45) + wave * 8,
+        vx: isDiver ? diverSpeed : speed,
         hp: 1,
         type: isDiver ? "diver" : "grunt",
         points: isDiver ? 25 : 10,
