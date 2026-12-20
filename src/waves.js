@@ -64,11 +64,12 @@ export function spawnWave(wave = 1) {
     for (let c = 0; c < cols; c++) {
       const isDiver = r === 0 && c % 2 === 0;
       const diverSpeed = Math.min(220, (isDiver ? 75 : 45) + wave * 8);
+      const hp = wave >= 2 ? 2 : 1;
       enemies.push({
         x: 150 + c * 95,
         y: 150 + r * 55,
         vx: isDiver ? diverSpeed : speed,
-        hp: 1,
+        hp,
         type: isDiver ? "diver" : "grunt",
         points: isDiver ? 25 : 10,
       });

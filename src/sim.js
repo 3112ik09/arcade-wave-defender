@@ -1,5 +1,5 @@
 import { createShip, moveShip, createShipBullets, coolShip, canFire, heatShip, applyWeaponUpgrade } from "./ship.js";
-import { spawnWave } from "./waves.js";
+import { spawnWave, getWaveClearBonus } from "./waves.js";
 
 export const WORLD = { width: 800, height: 600 };
 
@@ -72,6 +72,7 @@ export function stepGame(state, input = {}, dt = 1 / 60) {
 
   let wave = state.wave;
   if (enemies.length === 0) {
+    score += getWaveClearBonus(wave);
     wave += 1;
     enemies = spawnWave(wave);
   }

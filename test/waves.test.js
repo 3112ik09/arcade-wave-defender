@@ -15,7 +15,7 @@ test("defeating a diver enemy awards +10 bonus score", () => {
   s.ship.weapon = "standard";
   s.enemies = [{ x: s.ship.x, y: s.ship.y - 24, vx: 0, hp: 1, type: "diver", points: 25 }];
   const next = stepGame(s, { fire: true }, 1 / 60);
-  assert.equal(next.score, 35);
+  assert.equal(next.score, 85); // 25 points + 10 diver bonus + 50 wave 1 clear bonus = 85
 });
 
 test("isBossWave identifies every 5th wave correctly", () => {

@@ -40,9 +40,10 @@ test("ship starts with active shield", () => {
 
 test("twin-laser awards +5 bonus score per defeated enemy", () => {
   const s = createState();
+  s.ship.weapon = "twin";
   s.enemies = [{ x: s.ship.x - 14, y: s.ship.y - 24, vx: 0, hp: 1, type: "grunt", points: 10 }];
   const next = stepGame(s, { fire: true }, 1 / 60);
-  assert.equal(next.score, 15);
+  assert.equal(next.score, 65); // 10 points + 5 twin bonus + 50 wave 1 clear bonus = 65
 });
 
 test("spread weapon fires a 3-way fan once score reaches 150", () => {
