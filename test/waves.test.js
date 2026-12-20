@@ -44,8 +44,8 @@ test("getDifficultyLabel returns correct difficulty tier based on wave", () => {
 });
 
 test("getEnemySpeed caps speed at max 220", () => {
-  assert.equal(getEnemySpeed(1), 45 + 8);
-  assert.equal(getEnemySpeed(10), Math.min(220, 45 + 10 * 8));
+  assert.equal(getEnemySpeed(1), 53);
+  assert.equal(getEnemySpeed(10), 125);
   assert.equal(getEnemySpeed(50), 220);
 });
 
