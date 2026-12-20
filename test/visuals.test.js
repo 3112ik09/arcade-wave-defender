@@ -42,6 +42,10 @@ test("renderHeatMeterSvg renders heat meter bar correctly using state.ship.heat 
   delete state.ship.heat;
   const svgUndefined = renderSvgFrame(state);
   assert.match(svgUndefined, /heat-meter/);
+
+  // verify renderHeatMeterSvg works with null/undefined heat explicitly
+  const nullHeatSvg = renderHeatMeterSvg(undefined, 100);
+  assert.match(nullHeatSvg, /heat-meter/);
 });
 
 test("formatWaveBanner returns BOSS WAVE on every 5th wave else WAVE <n>", () => {
