@@ -202,7 +202,7 @@ export function renderBossHealthBarSvg(enemies) {
 }
 
 export function renderHeatMeterSvg(heat = 0, max = 100) {
-  const current = Math.max(0, Math.min(heat, max));
+  const current = Math.max(0, Math.min(heat ?? 0, max));
   const barWidth = 80;
   const barHeight = 10;
   const startX = 570;
@@ -255,7 +255,7 @@ export function renderSvgFrame(state, title = "") {
   const shield = state.ship && typeof state.ship.shield === "number" ? state.ship.shield : 3;
   const shieldBarSvg = renderShieldBarSvg(shield, 3);
   const heat = state.ship && typeof state.ship.heat === "number" ? state.ship.heat : 0;
-  const heatMeterSvg = renderHeatMeterSvg(heat, 100);
+  const heatMeterSvg = renderHeatMeterSvg(state.ship?.heat ?? 0, 100);
   const bossHealthBarSvg = renderBossHealthBarSvg(state.enemies);
   const gameOverOverlay = renderGameOverOverlay(state);
   const hud = `${formatWaveBanner(state.wave)} | SCORE ${state.score} | LIVES ${state.lives} | MODEL ${state.ship.model || "classic"} | ${formatComboLabel(state.score)}`;
