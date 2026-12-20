@@ -142,6 +142,13 @@ export function renderCanvas(ctx, state) {
   }
 
   for (const e of state.enemies) {
+    const hp = e.hp ?? 1;
+    if (hp > 1) {
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "11px monospace";
+      ctx.textAlign = "center";
+      ctx.fillText(`HP: ${hp}`, e.x, e.y - 18);
+    }
     ctx.fillStyle = e.type === "diver" ? "#fb923c" : p.enemy;
     if (e.type === "diver") {
       ctx.beginPath();
