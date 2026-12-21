@@ -1,0 +1,13 @@
+{
+  "agent": "visuals",
+  "features": [
+    {
+      "id": "neon-wind-palette",
+      "check": "test:neon wind theme palette is active"
+    },
+    {
+      "id": "animated-wind-svg",
+      "check": "test:animated cosmic wind and starfield render into SVG"
+    }
+  ]
+}
