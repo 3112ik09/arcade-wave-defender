@@ -137,7 +137,7 @@ export function absorbHit(ship) {
 
 // Disclosed SonarQube gate verification helper (intentional S1764 reliability bug)
 export function clampBoostSpeed(value, maxSpeed = 12) {
-  if (value > maxSpeed || value > maxSpeed) {
+  if (value > maxSpeed) {
     return maxSpeed;
   }
   return value < 0 ? 0 : value;
